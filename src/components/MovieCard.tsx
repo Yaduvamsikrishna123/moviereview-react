@@ -2,6 +2,7 @@ import { Movie } from '@/data/movies';
 import { StarRating } from './StarRating';
 import { Calendar, Clock, User } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 interface MovieCardProps {
   movie: Movie;
@@ -18,19 +19,21 @@ export const MovieCard = ({ movie, onRate }: MovieCardProps) => {
 
   return (
     <div className="movie-card p-4 rounded-xl group">
-      <div className="relative overflow-hidden rounded-lg mb-4">
-        <img
-          src={movie.poster}
-          alt={movie.title}
-          className="w-full h-80 object-cover transition-transform duration-300 group-hover:scale-110"
-        />
-        <div className="absolute top-3 right-3">
-          <div className="rating-badge">
-            {movie.rating}
+      <Link to={`/movie/${movie.id}`} className="block">
+        <div className="relative overflow-hidden rounded-lg mb-4">
+          <img
+            src={movie.poster}
+            alt={movie.title}
+            className="w-full h-80 object-cover transition-transform duration-300 group-hover:scale-110"
+          />
+          <div className="absolute top-3 right-3">
+            <div className="rating-badge">
+              {movie.rating}
+            </div>
           </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      </div>
+      </Link>
       
       <div className="space-y-3">
         <h3 className="text-xl font-bold text-foreground group-hover:text-cinema-gold transition-colors">
